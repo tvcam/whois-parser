@@ -15,9 +15,10 @@ Gem::Specification.new do |s|
   s.required_ruby_version = ">= 2.3"
 
   s.require_paths    = %w( lib )
-  s.files            = `git ls-files`.split("\n")
-  s.test_files       = `git ls-files -- {test,spec,features}/*`.split("\n")
-  s.extra_rdoc_files = %w( LICENSE.txt .yardopts )
+  _root              = File.dirname(__FILE__)
+  s.files            = Dir.chdir(_root) { Dir.glob('{lib,data}/**/*') + Dir.glob('*.{gemspec,md,txt}') }.select { |f| File.file?(File.join(_root, f)) }
+  s.test_files       = s.files.grep(%r{^(test|spec|features)/})
+  s.extra_rdoc_files = %w( LICENSE.txt .yardopts ).select { |f| File.file?(File.join(_root, f)) }
 
   s.add_dependency "whois", ">= 4.1.0"
   s.add_dependency "activesupport", ">= 4"
